@@ -1,7 +1,6 @@
 <%- include("./include/_header") %>
 
 <section class="hero">
-  <p class="badge">Node.js + EJS</p>
   <h1>잃어버린 물건을 빠르게 찾아보세요</h1>
   <p>Lostfinder는 분실물 게시글을 등록하고 확인하는 웹 애플리케이션입니다.</p>
   <div class="hero-buttons">
@@ -13,19 +12,16 @@
 <section>
   <div class="section-title">
     <h2>최근 등록된 분실물</h2>
-    <a href="/posts">전체보기</a>
+    <a href="/posts">전체 보기</a>
   </div>
 
   <div class="card-grid">
-    <% if(posts.length === 0) { %>
+    <% if (posts.length === 0) { %>
       <p class="empty">등록된 게시글이 없습니다.</p>
     <% } %>
 
     <% posts.forEach(post => { %>
       <article class="card">
-        <% if(post.imageUrl) { %>
-          <img src="<%= post.imageUrl %>" alt="분실물 이미지">
-        <% } %>
         <div class="card-body">
           <span class="category"><%= post.category ? post.category.name : "기타" %></span>
           <h3><a href="/posts/<%= post._id %>"><%= post.title %></a></h3>

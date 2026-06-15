@@ -1,4 +1,5 @@
 <%- include("../include/_header") %>
+
 <div class="section-title">
   <h1>분실물 목록</h1>
   <a class="btn primary" href="/posts/add">등록하기</a>
@@ -17,10 +18,12 @@
 </form>
 
 <div class="card-grid">
-  <% if(posts.length === 0) { %><p class="empty">게시글이 없습니다.</p><% } %>
+  <% if (posts.length === 0) { %>
+    <p class="empty">게시글이 없습니다.</p>
+  <% } %>
+
   <% posts.forEach(post => { %>
     <article class="card">
-      <% if(post.imageUrl) { %><img src="<%= post.imageUrl %>" alt="분실물 이미지"><% } %>
       <div class="card-body">
         <span class="category"><%= post.category ? post.category.name : "기타" %></span>
         <h3><a href="/posts/<%= post._id %>"><%= post.title %></a></h3>
@@ -30,4 +33,5 @@
     </article>
   <% }) %>
 </div>
+
 <%- include("../include/_footer") %>

@@ -1,40 +1,28 @@
 const mongoose = require("mongoose");
 
-const PostSchema = new mongoose.Schema({
-    title: {
-        type: String,
-        required: true,
-        trim: true,
-    },
-    body: {
-        type: String,
-        required: true,
-    },
-    category: {
-        type: String,
-        required: true,
-        default: "기타",
-    },
-    foundPlace: {
-        type: String,
-        required: true,
-    },
-    contact: {
-        type: String,
-        default: "",
-    },
-    imageData: {
-        type: String,
-        default: "",
-    },
-    imageContentType: {
-        type: String,
-        default: "",
-    },
-    createdAt: {
-        type: Date,
-        default: Date.now,
-    },
-});
+const postSchema = new mongoose.Schema({
+  title: {
+    type: String,
+    required: true,
+    trim: true,
+  },
+  content: {
+    type: String,
+    required: true,
+  },
+  foundLocation: {
+    type: String,
+    required: true,
+  },
+  category: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Category",
+  },
+  writer: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
+  },
+}, { timestamps: true });
 
-module.exports = mongoose.model("Post", PostSchema);
+module.exports = mongoose.model("Post", postSchema);
