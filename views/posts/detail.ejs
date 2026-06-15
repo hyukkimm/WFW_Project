@@ -1,0 +1,27 @@
+<%- include("../include/_header") %>
+<article class="detail">
+  <div class="detail-head">
+    <div>
+      <span class="category"><%= post.category ? post.category.name : "기타" %></span>
+      <h1><%= post.title %></h1>
+      <p class="muted"><%= post.createdAt.toLocaleString() %></p>
+    </div>
+    <% if(isOwner) { %>
+      <div class="actions">
+        <a class="btn" href="/posts/<%= post._id %>/edit">수정</a>
+        <form action="/posts/<%= post._id %>?_method=DELETE" method="POST">
+          <button class="btn danger" type="submit">삭제</button>
+        </form>
+      </div>
+    <% } %>
+  </div>
+  <% if(post.imageUrl) { %><img class="detail-image" src="<%= post.imageUrl %>" alt="분실물 이미지"><% } %>
+  <dl class="info">
+    <dt>발견 장소</dt><dd><%= post.foundLocation %></dd>
+    <dt>작성자</dt><dd><%= post.writer.name %> / <%= post.writer.phone %></dd>
+    <dt>위치 좌표</dt><dd><%= post.lat %>, <%= post.lng %></dd>
+  </dl>
+  <p class="content"><%= post.content %></p>
+  <a class="btn" href="/posts">목록으로</a>
+</article>
+<%- include("../include/_footer") %>

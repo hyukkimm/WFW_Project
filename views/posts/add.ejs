@@ -1,0 +1,22 @@
+<%- include("../include/_header") %>
+<section class="form-box wide">
+  <h1>분실물 등록</h1>
+  <% if(error) { %><p class="error"><%= error %></p><% } %>
+  <form action="/posts" method="POST">
+    <label>제목</label><input type="text" name="title" placeholder="예: 학생회관 앞에서 지갑을 주웠습니다">
+    <label>내용</label><textarea name="content" rows="7" placeholder="물건 특징, 색상, 보관 장소 등을 입력하세요"></textarea>
+    <label>발견 장소</label><input type="text" name="foundLocation" placeholder="예: 학생회관 앞">
+    <label>카테고리</label>
+    <select name="categoryId">
+      <option value="">선택 안 함</option>
+      <% categories.forEach(category => { %><option value="<%= category._id %>"><%= category.name %></option><% }) %>
+    </select>
+    <label>이미지 URL</label><input type="text" name="imageUrl" placeholder="https://example.com/image.jpg">
+    <div class="two-col">
+      <div><label>위도</label><input type="number" step="any" name="lat" placeholder="37.123"></div>
+      <div><label>경도</label><input type="number" step="any" name="lng" placeholder="127.123"></div>
+    </div>
+    <button class="btn primary" type="submit">등록</button>
+  </form>
+</section>
+<%- include("../include/_footer") %>

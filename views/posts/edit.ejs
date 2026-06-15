@@ -1,0 +1,24 @@
+<%- include("../include/_header") %>
+<section class="form-box wide">
+  <h1>분실물 수정</h1>
+  <% if(error) { %><p class="error"><%= error %></p><% } %>
+  <form action="/posts/<%= post._id %>?_method=PUT" method="POST">
+    <label>제목</label><input type="text" name="title" value="<%= post.title %>">
+    <label>내용</label><textarea name="content" rows="7"><%= post.content %></textarea>
+    <label>발견 장소</label><input type="text" name="foundLocation" value="<%= post.foundLocation %>">
+    <label>카테고리</label>
+    <select name="categoryId">
+      <option value="">선택 안 함</option>
+      <% categories.forEach(category => { %>
+        <option value="<%= category._id %>" <%= String(post.category) === String(category._id) ? "selected" : "" %>><%= category.name %></option>
+      <% }) %>
+    </select>
+    <label>이미지 URL</label><input type="text" name="imageUrl" value="<%= post.imageUrl %>">
+    <div class="two-col">
+      <div><label>위도</label><input type="number" step="any" name="lat" value="<%= post.lat %>"></div>
+      <div><label>경도</label><input type="number" step="any" name="lng" value="<%= post.lng %>"></div>
+    </div>
+    <button class="btn primary" type="submit">수정</button>
+  </form>
+</section>
+<%- include("../include/_footer") %>
