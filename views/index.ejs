@@ -21,14 +21,14 @@
     <% } %>
 
     <% posts.forEach(post => { %>
-      <article class="card">
+      <a class="card card-link" href="/posts/<%= post._id %>">
         <div class="card-body">
           <span class="category"><%= post.category ? post.category.name : "기타" %></span>
-          <h3><a href="/posts/<%= post._id %>"><%= post.title %></a></h3>
+          <h3><%= post.title %></h3>
           <p><%= post.foundLocation %></p>
           <small><%= post.createdAt.toLocaleDateString() %></small>
         </div>
-      </article>
+      </a>
     <% }) %>
   </div>
 </section>
